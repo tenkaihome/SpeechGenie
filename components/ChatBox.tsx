@@ -68,6 +68,8 @@ export default function ChatBox() {
               timestamp: serverTimestamp(),
             });
           }
+        }).catch(err => {
+          console.warn("Firebase Chat welcome seed skipped (permission rules):", err.message);
         });
     }
 
@@ -91,6 +93,8 @@ export default function ChatBox() {
       } else {
         setMessages([]);
       }
+    }, (error) => {
+      console.warn("Firebase Chat listener permission denied:", error.message);
     });
 
     return () => unsubscribe();
@@ -125,6 +129,8 @@ export default function ChatBox() {
          } else {
             setAdminSessions([]);
          }
+      }, (error) => {
+         console.warn("Firebase sessions listener permission denied:", error.message);
       });
       return () => unsubscribe();
     }
