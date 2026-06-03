@@ -283,7 +283,10 @@ export default function TTS() {
       const response = await fetch('/api/tts', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text }),
+        body: JSON.stringify({ 
+          text,
+          lang: selectedVoice?.lang || 'en'
+        }),
       });
 
       if (!response.ok) throw new Error("TTS generation failed");
@@ -330,7 +333,10 @@ export default function TTS() {
         const response = await fetch('/api/tts', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ text: pageText }),
+          body: JSON.stringify({ 
+            text: pageText,
+            lang: selectedVoice?.lang || 'en'
+          }),
         });
 
         if (!response.ok) {

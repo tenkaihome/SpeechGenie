@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "../components/Header";
-import ChatBox from "../components/ChatBox";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -33,7 +32,6 @@ export default function RootLayout({
         <main className="flex-1 flex flex-col justify-center relative overflow-hidden">
            {children}
         </main>
-        <ChatBox />
       </body>
     </html>
   );

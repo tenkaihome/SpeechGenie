@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 
 export async function POST(request: Request) {
   try {
-    const { text } = await request.json();
+    const { text, lang } = await request.json();
     if (!text) {
       return new NextResponse('Missing text', { status: 400 });
     }
@@ -15,7 +15,7 @@ export async function POST(request: Request) {
     for (const chunk of chunks) {
       if (!chunk.trim()) continue;
       
-      const response = await fetch(`https://translate.google.com/translate_tts?ie=UTF-8&tl=en&client=tw-ob&q=${encodeURIComponent(chunk.trim())}`);
+      const response = await fetch(`https://translate.google.com/translate_tts?ie=UTF-8&tl=${encodeURIComponent(lang || 'en')}&client=tw-ob&q=${encodeURIComponent(chunk.trim())}`);
       
       if (response.ok) {
         buffers.push(await response.arrayBuffer());
